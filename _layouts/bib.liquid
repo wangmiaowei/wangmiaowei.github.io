@@ -50,7 +50,12 @@
   <!-- Entry bib key -->
   <div id="{{ entry.key }}" class="pub-main {% if site.enable_publication_thumbnails %}col-12 col-sm-8 col-lg-7{% else %}col-sm-12{% endif %}">
     <!-- Title -->
-    <div class="title">{{ entry.title }}</div>
+    <div class="title">
+      {{ entry.title }}
+      {% if entry.award %}
+        <span class="award-badge" style="color: #e53935; font-size: 0.75em; font-weight: 700; margin-left: 0.5em; white-space: nowrap;">🏆 {{ entry.award_name | default: 'Award' }}!</span>
+      {% endif %}
+    </div>
     <!-- Author -->
     <div class="author">
       {% assign author_array_size = entry.author_array | size %}
@@ -189,11 +194,7 @@
 
     <!-- Links/Buttons -->
     <div class="links pub-links">
-      {% if entry.award %}
-        <a class="award pub-link" role="button" style="font-weight: 500;">
-          {%- if entry.award_name %}{{ entry.award_name }}{% else %}Awarded{% endif -%}
-        </a>
-      {% endif %}
+
       {% if entry.doi %}
         <a class="pub-link" href="https://doi.org/{{ entry.doi }}">DOI</a>
       {% endif %}
