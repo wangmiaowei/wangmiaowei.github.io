@@ -105,7 +105,7 @@ jobs:
           purgecss -c purgecss.config.js
       - name: Upload artifact
         if: github.event_name != 'pull_request'
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v4
         with:
           path: _site
       - name: Deploy to GitHub Pages 🚀

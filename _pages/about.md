@@ -54,7 +54,6 @@ latest_posts:
 
 <p>He is always happy to collaborate. Feel free to get in touch!</p>
 
-<small style="color: var(--global-text-color-light); font-style: italic;">Profile image photographed at <a href="https://www.nationalgalleries.org">National Galleries Scotland</a>, March 2025.</small>
 
 <div id="cv-modal" class="cv-modal" hidden>
   <div class="cv-dialog" role="dialog" aria-modal="true" aria-labelledby="cv-title">
