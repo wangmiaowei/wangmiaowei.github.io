@@ -108,7 +108,7 @@ latest_posts:
     btn.disabled = true; msg.textContent = "Sending...";
     try {
       await fetch(CV_MAILER_URL, { method: "POST", mode: "no-cors", body: new URLSearchParams({ org, email, website: f.website.value }) });
-      msg.textContent = "Thank you! My CV is on its way to " + email + ".";
+      msg.textContent = "Thank you! My CV will arrive at " + email + " within a few minutes (please also check your spam folder).";
       f.reset();
     } catch (err) {
       msg.textContent = "Sorry, something went wrong. Please e-mail wangmiaowei20@gmail.com directly.";
