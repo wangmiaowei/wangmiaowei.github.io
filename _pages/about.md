@@ -2,7 +2,7 @@
 layout: about
 title: About
 permalink: /
-subtitle: PhD Candidate, Engineer, Tutor, Researcher
+subtitle: PhD Candidate · 4D Vision &amp; Graphics · University of Edinburgh
 # <a href='#'>Affiliations</a>. Address. Contacts. Motto. Etc.
 
 profile:
@@ -15,11 +15,11 @@ profile:
     </style>
     <div class="profile-more-info">
       <div class="mb-2">Pronouns: He/Him/His</div>
-      <div class="mb-1">m.wang-123@sms.ed.ac.uk</div>
+      <div class="mb-1"><a href="mailto:wangmiaowei20@gmail.com" style="color: inherit;">wangmiaowei20@gmail.com</a></div>
       <div class="mb-2">University of Edinburgh</div>
       <div style="display: flex; gap: 1rem; justify-content: center;">
-        <a href="/assets/pdf/CoverLetter_CV_Miaowei_02_2026.pdf" target="_blank" class="profile-action-link" style="font-size: 0.95rem;">
-          <i class="fas fa-file-alt"></i> CV-2026.02
+        <a href="#" onclick="openCvModal(); return false;" class="profile-action-link" style="font-size: 0.95rem;">
+          <i class="fas fa-paper-plane"></i> Request CV
         </a>
         <a href="https://www.linkedin.com/in/miaowei-michael-wang-10127620a/" target="_blank" class="profile-action-link" style="font-size: 0.95rem;">
           <i class="fab fa-linkedin"></i> LinkedIn
@@ -42,7 +42,7 @@ latest_posts:
 ---
 
 <div style="border-left: 4px solid var(--global-theme-color); background: var(--global-card-bg-color); padding: 0.7rem 1rem; margin-bottom: 1.2rem; border-radius: 0 6px 6px 0;">
-🔍 <strong>I am on the job market!</strong> I am looking for <strong>full-time researcher positions</strong> in both <strong>industry and academia</strong>. Please feel free to <a href="mailto:m.wang-123@sms.ed.ac.uk">reach out</a>.
+🔍 <strong>I am on the job market!</strong> I am looking for <strong>full-time researcher positions</strong> in both <strong>industry and academia</strong>. <a href="#" onclick="openCvModal(); return false;">Request my CV</a> and it will be sent to your inbox.
 </div>
 
 <p>Miaowei is a PhD candidate at the <a href="https://informatics.ed.ac.uk/">School of Informatics</a>, <a href="https://www.ed.ac.uk/">University of Edinburgh</a> (since October 2023), advised by <a href="https://avaxman.github.io/">Prof. Amir Vaxman</a> and <a href="https://homepages.inf.ed.ac.uk/omacaod/">Prof. Oisin Mac Aodha</a>. His research centers on <strong>4D representations</strong> for <strong>simulation, reconstruction, and generation</strong> of dynamic scenes and objects.</p>
@@ -54,3 +54,62 @@ latest_posts:
 <p>He is always happy to collaborate. Feel free to get in touch!</p>
 
 <small style="color: var(--global-text-color-light); font-style: italic;">Profile image photographed at <a href="https://www.nationalgalleries.org">National Galleries Scotland</a>, March 2025.</small>
+
+<div id="cv-modal" class="cv-modal" hidden>
+  <div class="cv-dialog" role="dialog" aria-modal="true" aria-labelledby="cv-title">
+    <button type="button" class="cv-close" aria-label="Close" onclick="closeCvModal()">&times;</button>
+    <h3 id="cv-title">Request my CV</h3>
+    <p class="cv-sub">Leave your organization and e-mail, and my CV will be sent to you from <b>wangmiaowei20@gmail.com</b>.</p>
+    <form id="cv-form" novalidate>
+      <label>Organization<input name="org" required maxlength="120" placeholder="e.g. Example AI Lab"></label>
+      <label>E-mail<input name="email" type="email" required maxlength="120" placeholder="you@example.com"></label>
+      <input name="website" tabindex="-1" autocomplete="off" class="cv-hp" aria-hidden="true">
+      <button type="submit" class="cv-send">Send me the CV</button>
+      <div class="cv-msg" aria-live="polite"></div>
+    </form>
+  </div>
+</div>
+
+<style>
+  .cv-modal { position: fixed; inset: 0; z-index: 2000; display: flex; align-items: center; justify-content: center;
+    background: rgba(0,0,0,.45); padding: 16px; }
+  .cv-modal[hidden] { display: none; }
+  .cv-dialog { position: relative; width: 100%; max-width: 420px; background: var(--global-bg-color); color: var(--global-text-color);
+    border: 1px solid var(--global-divider-color); border-radius: 12px; padding: 1.4rem 1.5rem 1.2rem; box-shadow: 0 12px 40px rgba(0,0,0,.25); }
+  .cv-dialog h3 { margin: 0 0 .4rem; font-size: 1.25rem; }
+  .cv-sub { font-size: .92rem; color: var(--global-text-color-light); margin-bottom: 1rem; }
+  .cv-dialog label { display: block; font-size: .9rem; font-weight: 600; margin-bottom: .8rem; }
+  .cv-dialog input { display: block; width: 100%; margin-top: .3rem; padding: .5rem .65rem; font-size: .95rem; font-weight: 400;
+    border: 1px solid var(--global-divider-color); border-radius: 6px; background: var(--global-card-bg-color); color: var(--global-text-color); }
+  .cv-dialog input:focus { outline: 2px solid var(--global-theme-color); outline-offset: 0; }
+  .cv-hp { position: absolute !important; left: -9999px !important; width: 1px !important; height: 1px !important; }
+  .cv-send { width: 100%; padding: .55rem; border: 0; border-radius: 6px; font-weight: 600; color: #fff; background: var(--global-theme-color); cursor: pointer; }
+  .cv-send:disabled { opacity: .6; cursor: default; }
+  .cv-close { position: absolute; top: .5rem; right: .7rem; border: 0; background: none; font-size: 1.5rem; line-height: 1; color: var(--global-text-color-light); cursor: pointer; }
+  .cv-msg { font-size: .9rem; margin-top: .7rem; min-height: 1.2em; }
+</style>
+
+<script>
+  // Google Apps Script web app that sends the CV (see cv_mailer/Code.gs); empty = not deployed yet.
+  const CV_MAILER_URL = "";
+  function openCvModal() { const m = document.getElementById("cv-modal"); m.hidden = false; m.querySelector("input[name=org]").focus(); }
+  function closeCvModal() { document.getElementById("cv-modal").hidden = true; }
+  document.getElementById("cv-modal").addEventListener("click", (e) => { if (e.target.id === "cv-modal") closeCvModal(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeCvModal(); });
+  document.getElementById("cv-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const f = e.target, msg = f.querySelector(".cv-msg"), btn = f.querySelector(".cv-send");
+    const org = f.org.value.trim(), email = f.email.value.trim();
+    if (!org) { msg.textContent = "Please enter your organization."; return; }
+    if (!/^[^\s@<>,;]+@[^\s@<>,;]+\.[a-z]{2,}$/i.test(email)) { msg.textContent = "Please enter a valid e-mail address."; return; }
+    if (!CV_MAILER_URL) { msg.textContent = "This service is being set up. Please e-mail wangmiaowei20@gmail.com for now."; return; }
+    btn.disabled = true; msg.textContent = "Sending...";
+    try {
+      await fetch(CV_MAILER_URL, { method: "POST", mode: "no-cors", body: new URLSearchParams({ org, email, website: f.website.value }) });
+      msg.textContent = "Thank you! My CV is on its way to " + email + ".";
+      f.reset();
+    } catch (err) {
+      msg.textContent = "Sorry, something went wrong. Please e-mail wangmiaowei20@gmail.com directly.";
+    } finally { btn.disabled = false; }
+  });
+</script>
