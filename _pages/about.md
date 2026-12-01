@@ -91,18 +91,20 @@ latest_posts:
 
 <script>
   // Google Apps Script web app that sends the CV (see cv_mailer/Code.gs); empty = not deployed yet.
-  const CV_MAILER_URL = "";
+  const CV_MAILER_URL = "https://script.google.com/macros/s/AKfycbxHsQ9-jywsBkg3UzsW7R38exXC3n4AHKryG8Ch4RiRSQdt8u0PsrG5mK9QUezk3ByA/exec";
   function openCvModal() { const m = document.getElementById("cv-modal"); m.hidden = false; m.querySelector("input[name=org]").focus(); }
   function closeCvModal() { document.getElementById("cv-modal").hidden = true; }
   document.getElementById("cv-modal").addEventListener("click", (e) => { if (e.target.id === "cv-modal") closeCvModal(); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeCvModal(); });
+  const cvFromHash = () => { if (location.hash === "#request-cv") openCvModal(); };
+  window.addEventListener("hashchange", cvFromHash); window.addEventListener("load", cvFromHash);
   document.getElementById("cv-form").addEventListener("submit", async (e) => {
     e.preventDefault();
     const f = e.target, msg = f.querySelector(".cv-msg"), btn = f.querySelector(".cv-send");
     const org = f.org.value.trim(), email = f.email.value.trim();
     if (!org) { msg.textContent = "Please enter your organization."; return; }
     if (!/^[^\s@<>,;]+@[^\s@<>,;]+\.[a-z]{2,}$/i.test(email)) { msg.textContent = "Please enter a valid e-mail address."; return; }
-    if (!CV_MAILER_URL) { msg.textContent = "This service is being set up. Please e-mail wangmiaowei20@gmail.com for now."; return; }
+    if (!CV_MAILER_URL) { msg.textContent = "The CV service is temporarily unavailable. Please contact wangmiaowei20@gmail.com."; return; }
     btn.disabled = true; msg.textContent = "Sending...";
     try {
       await fetch(CV_MAILER_URL, { method: "POST", mode: "no-cors", body: new URLSearchParams({ org, email, website: f.website.value }) });
@@ -112,4 +114,28 @@ latest_posts:
       msg.textContent = "Sorry, something went wrong. Please e-mail wangmiaowei20@gmail.com directly.";
     } finally { btn.disabled = false; }
   });
+</script>
+
+<script>
+  // Align the profile card with the text column: same top as the first block, same bottom as the last paragraph.
+  (function () {
+    const fit = () => {
+      const card = document.querySelector(".profile"), col = document.querySelector(".clearfix");
+      if (!card || !col) return;
+      const img = card.querySelector("img");
+      card.style.marginTop = ""; if (img) { img.style.height = ""; img.style.objectFit = ""; }
+      if (window.innerWidth < 768) return;
+      const blocks = [...col.children].filter((e) => e.offsetHeight > 0 && !card.contains(e) && e !== card);
+      if (!blocks.length) return;
+      const top = blocks[0].getBoundingClientRect().top, bottom = blocks[blocks.length - 1].getBoundingClientRect().bottom;
+      card.style.marginTop = (parseFloat(getComputedStyle(card).marginTop) + top - card.getBoundingClientRect().top) + "px";
+      if (img) {
+        const extra = bottom - card.getBoundingClientRect().bottom;
+        const h = Math.max(220, img.getBoundingClientRect().height + extra);
+        img.style.height = h + "px"; img.style.objectFit = "cover"; img.style.objectPosition = "center top";
+      }
+    };
+    window.addEventListener("load", fit);
+    window.addEventListener("resize", () => { clearTimeout(fit.t); fit.t = setTimeout(fit, 150); });
+  })();
 </script>
