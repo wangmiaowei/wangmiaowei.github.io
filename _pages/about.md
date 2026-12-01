@@ -146,7 +146,7 @@ latest_posts:
 </script>
 
 <style>
-  .av4d { position: relative; width: 100%; height: 330px; border-radius: 6px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,.15); background: #cfe0ee; }
+  .av4d { position: relative; width: 100%; height: 262px; border-radius: 6px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,.15); background: #cfe0ee; }
   .av4d canvas { display: block; width: 100% !important; height: 100% !important; touch-action: none; cursor: grab; }
   .av4d-ui { position: absolute; left: 6px; right: 6px; bottom: 6px; display: flex; align-items: center; gap: 6px; padding: 3px 6px;
     background: rgba(255,255,255,.75); backdrop-filter: blur(4px); border-radius: 6px; font-size: 11px; color: #222; }
