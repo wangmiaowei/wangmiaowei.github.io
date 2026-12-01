@@ -70,7 +70,12 @@ export function mountAvatar(container) {
   // ---- render loop (only while visible) -----------------------------------------------------
   let visible = true;
   new IntersectionObserver((e) => { visible = e[0].isIntersecting; last = performance.now(); }).observe(container);
-  const resize = () => { renderer.setSize(W(), H()); camera.aspect = W() / H(); camera.updateProjectionMatrix(); };
+  let lastW = 0, lastH = 0;
+  const resize = () => {
+    const w = W(), h = H(); if (!w || !h || (w === lastW && h === lastH)) return;
+    lastW = w; lastH = h; renderer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix();
+    renderer.render(scene, camera);   // redraw at once: setSize clears the canvas
+  };
   new ResizeObserver(resize).observe(container);
 
   function frame(now) {

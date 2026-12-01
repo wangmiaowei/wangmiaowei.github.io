@@ -120,25 +120,28 @@ latest_posts:
 <script>
   // Align the profile card with the text column: same top as the first block, same bottom as the last paragraph.
   (function () {
+    // Incremental: measure the current offsets and only touch styles when something actually moved (no reset -> no flicker).
     const fit = () => {
       const card = document.querySelector(".profile"), col = document.querySelector(".clearfix");
       if (!card || !col) return;
-      const av = card.querySelector(".av4d"), img = av && !av.hidden ? av : card.querySelector("img");
-      card.style.marginTop = ""; if (img) { img.style.height = ""; img.style.objectFit = ""; }
-      if (window.innerWidth < 768) return;
+      const av = card.querySelector(".av4d"), img = av || card.querySelector("img");
+      if (window.innerWidth < 768) { card.style.marginTop = ""; if (img) img.style.height = ""; return; }
       const blocks = [...col.children].filter((e) => e.offsetHeight > 0 && !card.contains(e) && e !== card);
       if (!blocks.length) return;
-      const top = blocks[0].getBoundingClientRect().top, bottom = blocks[blocks.length - 1].getBoundingClientRect().bottom;
-      card.style.marginTop = (parseFloat(getComputedStyle(card).marginTop) + top - card.getBoundingClientRect().top) + "px";
+      const dTop = blocks[0].getBoundingClientRect().top - card.getBoundingClientRect().top;
+      if (Math.abs(dTop) > 1) card.style.marginTop = (parseFloat(getComputedStyle(card).marginTop) + dTop) + "px";
       if (img) {
-        const extra = bottom - card.getBoundingClientRect().bottom;
-        const h = Math.max(220, img.getBoundingClientRect().height + extra);
-        img.style.height = h + "px"; img.style.objectFit = "cover"; img.style.objectPosition = "center top";
+        const extra = blocks[blocks.length - 1].getBoundingClientRect().bottom - card.getBoundingClientRect().bottom;
+        if (Math.abs(extra) > 1) {
+          img.style.height = Math.max(220, img.getBoundingClientRect().height + extra) + "px";
+          if (!av) { img.style.objectFit = "cover"; img.style.objectPosition = "center top"; }
+        }
       }
     };
-    const settle = () => { fit(); setTimeout(fit, 400); setTimeout(fit, 1500); };
-    window.addEventListener("load", settle);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(settle);
+    fit();                                                           // before the first paint
+    window.addEventListener("DOMContentLoaded", fit);
+    window.addEventListener("load", fit);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
     window.addEventListener("resize", () => { clearTimeout(fit.t); fit.t = setTimeout(fit, 150); });
   })();
 </script>

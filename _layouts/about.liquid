@@ -49,7 +49,7 @@ layout: default
     </div>
 
     <!-- Alignment Script -->
-    <script>
+    {% unless page.profile.avatar4d %}<script>
       (function() {
         // Skip alignment entirely on mobile — profile is not floated, no alignment needed
         const isMobile = () => window.innerWidth < 768;
@@ -119,7 +119,7 @@ layout: default
           img.addEventListener('load', alignProfileToText);
         });
       })();
-    </script>
+    </script>{% endunless %}
 
     <!-- Navigation Highlight Script -->
     <script>
