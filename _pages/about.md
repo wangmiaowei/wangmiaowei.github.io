@@ -161,16 +161,10 @@ latest_posts:
   if (fig && window.WebGLRenderingContext) {
     const box = document.createElement("div"); box.className = "av4d"; box.setAttribute("aria-label", "Interactive 3D avatar");
     fig.parentNode.insertBefore(box, fig); fig.hidden = true;
-    const tog = document.createElement("button"); tog.className = "av4d-toggle"; tog.type = "button"; tog.textContent = "Show photo";
-    box.after(tog);
-    tog.addEventListener("click", () => {
-      const toPhoto = !box.hidden; box.hidden = toPhoto; fig.hidden = !toPhoto;
-      tog.textContent = toPhoto ? "Show 3D avatar" : "Show photo"; window.dispatchEvent(new Event("resize"));
-    });
     try {
       const { mountAvatar } = await import("/assets/js/avatar4d.js");
       mountAvatar(box);
-    } catch (e) { box.remove(); tog.remove(); fig.hidden = false; }
+    } catch (e) { box.remove(); fig.hidden = false; }
     window.dispatchEvent(new Event("resize"));
   }
 </script>
