@@ -18,7 +18,12 @@ layout: default
   <article>
     {% if page.profile %}
       <div class="profile float-{% if page.profile.align == 'left' %}left{% else %}right{% endif %}">
-        {% if page.profile.image %}
+        {% if page.profile.avatar4d %}
+          <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/+esm" crossorigin>
+          <link rel="modulepreload" href="{{ '/assets/js/avatar4d.js' | relative_url }}">
+          <div class="av4d" role="img" aria-label="Interactive 3D avatar of Miaowei in Edinburgh"
+            style="background: #cfe0ee url('{{ page.profile.avatar4d | relative_url }}') center / cover no-repeat;"></div>
+        {% elsif page.profile.image %}
           {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
           {% if page.profile.image_circular %}
             {% assign profile_image_class = 'img-fluid z-depth-1 rounded-circle' %}

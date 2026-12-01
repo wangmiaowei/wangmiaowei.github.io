@@ -8,6 +8,7 @@ subtitle: PhD Candidate · Researcher · Engineer · Tutor
 profile:
   align: right
   image: prof_pic.jpg
+  avatar4d: /assets/img/avatar4d_poster.jpg # pre-rendered first frame, shown until the 3D avatar is ready
   image_circular: false # crops the image to make it circular
   more_info: >
     <style>
@@ -158,11 +159,9 @@ latest_posts:
 </style>
 
 <script type="module">
-  // Replace the profile photo with the interactive 4D avatar (the photo stays one click away).
-  const fig = document.querySelector(".profile figure");
-  if (fig && window.WebGLRenderingContext) {
-    const box = document.createElement("div"); box.className = "av4d"; box.setAttribute("aria-label", "Interactive 3D avatar");
-    fig.parentNode.insertBefore(box, fig); fig.hidden = true;
+  // Interactive 4D avatar: the poster (same viewpoint as the first 3D frame) is shown until WebGL is ready.
+  const box = document.querySelector(".profile .av4d");
+  if (box && window.WebGLRenderingContext) {
     try {
       const { mountAvatar } = await import("/assets/js/avatar4d.js");
       mountAvatar(box);
@@ -170,7 +169,7 @@ latest_posts:
       box.addEventListener("pointermove", (e) => { if (e.pointerType === "mouse") showUi(2000); });
       box.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") { clearTimeout(box._t); box.classList.remove("show-ui"); } });
       box.addEventListener("touchstart", () => showUi(3000), { passive: true });
-    } catch (e) { box.remove(); fig.hidden = false; }
+    } catch (e) { /* keep the poster */ }
     window.dispatchEvent(new Event("resize"));
   }
 </script>

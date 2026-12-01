@@ -15,6 +15,7 @@ export function mountAvatar(container) {
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.05;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.domElement.style.opacity = "0"; renderer.domElement.style.transition = "opacity .6s ease";
   container.appendChild(renderer.domElement);
 
   const scene = new THREE.Scene();
@@ -86,6 +87,7 @@ export function mountAvatar(container) {
       pos.needsUpdate = true; }
     controls.update();
     renderer.render(scene, camera);
+    if (renderer.domElement.style.opacity === "0") requestAnimationFrame(() => { renderer.domElement.style.opacity = "1"; });
   }
   requestAnimationFrame(frame);
   return { camera, controls };
