@@ -122,7 +122,7 @@ latest_posts:
     const fit = () => {
       const card = document.querySelector(".profile"), col = document.querySelector(".clearfix");
       if (!card || !col) return;
-      const img = card.querySelector("img");
+      const av = card.querySelector(".av4d"), img = av && !av.hidden ? av : card.querySelector("img");
       card.style.marginTop = ""; if (img) { img.style.height = ""; img.style.objectFit = ""; }
       if (window.innerWidth < 768) return;
       const blocks = [...col.children].filter((e) => e.offsetHeight > 0 && !card.contains(e) && e !== card);
@@ -140,4 +140,37 @@ latest_posts:
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(settle);
     window.addEventListener("resize", () => { clearTimeout(fit.t); fit.t = setTimeout(fit, 150); });
   })();
+</script>
+
+<style>
+  .av4d { position: relative; width: 100%; height: 330px; border-radius: 6px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,.15); background: #cfe0ee; }
+  .av4d canvas { display: block; width: 100% !important; height: 100% !important; touch-action: none; cursor: grab; }
+  .av4d-ui { position: absolute; left: 6px; right: 6px; bottom: 6px; display: flex; align-items: center; gap: 6px; padding: 3px 6px;
+    background: rgba(255,255,255,.75); backdrop-filter: blur(4px); border-radius: 6px; font-size: 11px; color: #222; }
+  .av4d-play { border: 0; background: none; cursor: pointer; font-size: 11px; width: 18px; padding: 0; color: #222; }
+  .av4d-t { flex: 1; min-width: 0; height: 4px; accent-color: #2f7bff; }
+  .av4d-lbl { font-variant-numeric: tabular-nums; width: 50px; text-align: right; }
+  .av4d-hint { position: absolute; top: 6px; left: 8px; font-size: 10.5px; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.55); transition: opacity .4s; pointer-events: none; }
+  .av4d-toggle { display: block; margin: 0.4rem auto 0; border: 1px solid var(--global-divider-color); background: var(--global-card-bg-color);
+    color: var(--global-text-color); border-radius: 999px; font-size: 0.78rem; padding: 2px 10px; cursor: pointer; }
+</style>
+
+<script type="module">
+  // Replace the profile photo with the interactive 4D avatar (the photo stays one click away).
+  const fig = document.querySelector(".profile figure");
+  if (fig && window.WebGLRenderingContext) {
+    const box = document.createElement("div"); box.className = "av4d"; box.setAttribute("aria-label", "Interactive 3D avatar");
+    fig.parentNode.insertBefore(box, fig); fig.hidden = true;
+    const tog = document.createElement("button"); tog.className = "av4d-toggle"; tog.type = "button"; tog.textContent = "Show photo";
+    box.after(tog);
+    tog.addEventListener("click", () => {
+      const toPhoto = !box.hidden; box.hidden = toPhoto; fig.hidden = !toPhoto;
+      tog.textContent = toPhoto ? "Show 3D avatar" : "Show photo"; window.dispatchEvent(new Event("resize"));
+    });
+    try {
+      const { mountAvatar } = await import("/assets/js/avatar4d.js");
+      mountAvatar(box);
+    } catch (e) { box.remove(); tog.remove(); fig.hidden = false; }
+    window.dispatchEvent(new Event("resize"));
+  }
 </script>
