@@ -49,7 +49,7 @@ latest_posts:
 
 <p>Before Edinburgh, he completed his graduate studies at the <a href="https://eecs.engin.umich.edu/">Department of Electrical Engineering and Computer Science</a>, <a href="https://umich.edu/">University of Michigan</a>, under the supervision of <a href="https://web.eecs.umich.edu/~jjcorso/">Prof. Jason Corso</a>, and collaborated with <a href="https://www.egr.msu.edu/~dmorris/">Prof. Daniel Morris</a> at <a href="https://msu.edu/">Michigan State University</a> on 3D point cloud research.</p>
 
-<p>He also brings industrial experience in computer vision, graphics, and machine learning from <a href="https://www.lightspeed-studios.com/">Tencent LightSpeed</a>, <a href="https://www.sensetime.com/en">SenseTime</a>, <a href="https://manycoretech.com/">ManyCore</a>, <a href="https://www.kuaishou.com/en">Kuaishou</a>, and <a href="https://www.chinatelecom-h.com/en/global/home.php">China Telecom</a>.</p>
+<p>He also brings industrial experience in computer vision, graphics, and machine learning from <a href="https://www.lightspeed-studios.com/">Tencent LightSpeed</a>, <a href="https://www.sensetime.com/en">SenseTime</a>, <a href="https://manycoretech.com/">ManyCore</a>, <a href="https://www.kuaishou.com/en">Kuaishou</a>, etc.</p>
 
 <p>He is always happy to collaborate. Feel free to get in touch!</p>
 
