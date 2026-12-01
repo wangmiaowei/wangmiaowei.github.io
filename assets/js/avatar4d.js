@@ -79,6 +79,7 @@ export function mountAvatar(container) {
     if (playing) { t = (t + dt) % PERIOD; slider.value = t; }
     lbl.textContent = "t = " + t.toFixed(1) + " s";
     rig.pose(t);
+    (scene.userData.tick || []).forEach((f) => f(now / 1000, dt));
     const flag = scene.userData.flag;
     if (flag) { const pos = flag.geometry.attributes.position, r = flag.userData.rest, tt = now / 1000;
       for (let k = 0; k < pos.count; k++) { const x = r[3 * k] + 0.45; pos.array[3 * k + 2] = Math.sin(x * 7 - tt * 5) * 0.06 * x; }
@@ -105,27 +106,53 @@ function shadowed(m) { m.castShadow = true; m.receiveShadow = true; return m; }
 
 // ---- Edinburgh: lawn, Castle Rock with the castle, Arthur's Seat, trees -----------------------
 function buildEdinburgh(scene) {
-  const ground = new THREE.Mesh(new THREE.CircleGeometry(80, 64), mat(0x6aa84f, 1));
+  const tick = (scene.userData.tick = []);
+
+  // mottled lawn
+  const ground = new THREE.Mesh(new THREE.CircleGeometry(90, 64), new THREE.MeshStandardMaterial({ map: lawnTexture(), roughness: 1 }));
   ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
 
-  // grass blades around the character
-  const blade = new THREE.ConeGeometry(0.016, 0.1, 3); blade.translate(0, 0.05, 0);
-  const n = 2600, grass = new THREE.InstancedMesh(blade, mat(0x5f9e44, 1), n);
-  const m = new THREE.Matrix4(), q = new THREE.Quaternion(), col = new THREE.Color();
-  for (let i = 0; i < n; i++) {
-    const r = 0.5 + Math.sqrt(Math.random()) * 5, a = Math.random() * Math.PI * 2;
+  // a curving gravel path with stone edging
+  const curve = new THREE.CatmullRomCurve3([[-9, -20], [-4.5, -8], [-1.2, -2], [0.2, 1.2], [0.6, 4], [1.6, 9]].map(([x, z]) => new THREE.Vector3(x, 0, z)));
+  scene.add(ribbon(curve, 0.7, 0.012, mat(0xcbbd9c, 1)));
+  scene.add(ribbon(curve, 0.78, 0.008, mat(0x8a8274, 1)));
+
+  // grass blades that sway in the wind
+  const blade = new THREE.ConeGeometry(0.014, 0.1, 3); blade.translate(0, 0.05, 0);
+  const gm = mat(0x9ad46f, 1);
+  gm.onBeforeCompile = (sh) => {
+    sh.uniforms.time = { value: 0 }; gm.userData.sh = sh;
+    sh.vertexShader = "uniform float time;\n" + sh.vertexShader.replace("#include <begin_vertex>", `#include <begin_vertex>
+      float hgt = position.y / 0.1; vec4 ip = instanceMatrix * vec4(0.0, 0.0, 0.0, 1.0);
+      transformed.x += sin(time * 1.8 + ip.x * 0.9 + ip.z * 0.7) * 0.025 * hgt;
+      transformed.z += cos(time * 1.4 + ip.x * 0.5) * 0.018 * hgt;`);
+  };
+  tick.push((tt) => { if (gm.userData.sh) gm.userData.sh.uniforms.time.value = tt; });
+  const n = 6000, grass = new THREE.InstancedMesh(blade, gm, n);
+  const m = new THREE.Matrix4(), q = new THREE.Quaternion(), col = new THREE.Color(), P = new THREE.Vector3();
+  const pts = curve.getSpacedPoints(200);
+  const nearPath = (x, z) => pts.some((c) => (c.x - x) ** 2 + (c.z - z) ** 2 < 0.45 * 0.45);
+  for (let i = 0, k = 0; i < n && k < n * 3; k++) {
+    const r = 0.4 + Math.sqrt(Math.random()) * 7, a = Math.random() * Math.PI * 2, x = Math.cos(a) * r, z = Math.sin(a) * r;
+    if (nearPath(x, z)) continue;
     q.setFromEuler(new THREE.Euler((Math.random() - 0.5) * 0.5, Math.random() * 6.3, (Math.random() - 0.5) * 0.5));
-    const s = 0.6 + Math.random() * 0.9;
-    m.compose(new THREE.Vector3(Math.cos(a) * r, 0, Math.sin(a) * r), q, new THREE.Vector3(s, s, s));
-    grass.setMatrixAt(i, m);
-    grass.setColorAt(i, col.setHSL(0.26 + Math.random() * 0.05, 0.5, 0.4 + Math.random() * 0.12));
+    const sc = 0.6 + Math.random() * 0.9;
+    m.compose(P.set(x, 0, z), q, new THREE.Vector3(sc, sc, sc)); grass.setMatrixAt(i, m);
+    grass.setColorAt(i, col.setHSL(0.24 + Math.random() * 0.07, 0.45 + Math.random() * 0.15, 0.33 + Math.random() * 0.17)); i++;
   }
   grass.receiveShadow = true; scene.add(grass);
-  scene.userData.grass = grass;
 
-  // a path across the lawn
-  const path = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 60), mat(0xcdbf9f, 1));
-  path.rotation.x = -Math.PI / 2; path.rotation.z = 0.5; path.position.set(-2.5, 0.005, -4); path.receiveShadow = true; scene.add(path);
+  // flower borders along the path
+  const fcols = [0xe84a5f, 0xffd166, 0xffffff, 0x9b5de5, 0xff8c42, 0x5bc0eb];
+  const flower = new THREE.InstancedMesh(new THREE.SphereGeometry(0.024, 6, 4), mat(0xffffff, 0.8), 900);
+  for (let i = 0; i < 900; i++) {
+    const t = 0.25 + Math.random() * 0.45, c = curve.getPointAt(t), tg = curve.getTangentAt(t), side = Math.random() < 0.5 ? -1 : 1;
+    const off = 0.55 + Math.random() * 0.35, nx = -tg.z * side, nz = tg.x * side;
+    if (c.distanceTo(new THREE.Vector3()) < 1.6) { i--; continue; }
+    m.makeTranslation(c.x + nx * off, 0.05 + Math.random() * 0.05, c.z + nz * off); flower.setMatrixAt(i, m);
+    flower.setColorAt(i, col.setHex(fcols[Math.floor(t * 30) % fcols.length]));
+  }
+  scene.add(flower);
 
   addCastle(scene);
   addScottMonument(scene, 10, -19);
@@ -133,21 +160,29 @@ function buildEdinburgh(scene) {
   addLamps(scene);
   addBench(scene, 2.3, -1.6);
   addClouds(scene);
-  addFloralClock(scene, -3.2, 1.2);
+  addFloralClock(scene, -3.2, 1.6);
+  addGulls(scene);
 
-  // Arthur's Seat
-  const seat = new THREE.Mesh(new THREE.SphereGeometry(10, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), mat(0x7d8a4e, 1));
-  seat.scale.set(1.8, 0.55, 1); seat.position.set(18, 0, -34); jitter(seat.geometry, 0.5); scene.add(seat);
-  const peak = new THREE.Mesh(new THREE.ConeGeometry(3, 3, 7), mat(0x6c6a55, 1)); peak.position.set(20, 6.4, -34); scene.add(peak);
-
-  // trees
-  const trunk = mat(0x6b4a2f), leaf = mat(0x3f7a3a, 0.9);
-  [[4.5, -5], [6, -3], [-6, -6], [-7.5, -2.5], [8, -9], [-11, -10]].forEach(([x, z], i) => {
-    const s = 0.8 + (i % 3) * 0.25;
-    const tr = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(0.12 * s, 0.16 * s, 1.4 * s), trunk)); tr.position.set(x, 0.7 * s, z);
-    const cr = shadowed(new THREE.Mesh(new THREE.IcosahedronGeometry(0.9 * s, 1), leaf)); cr.position.set(x, 1.9 * s, z); jitter(cr.geometry, 0.12);
-    scene.add(tr, cr);
+  // Arthur's Seat and the Pentland Hills on the horizon
+  const seat = new THREE.Mesh(new THREE.SphereGeometry(10, 32, 14, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1 }));
+  seat.scale.set(1.8, 0.55, 1); seat.position.set(18, 0, -34); jitter(seat.geometry, 0.5); stoneColours(seat.geometry, 0x7d8a4e, 0.12); scene.add(seat);
+  const peak = new THREE.Mesh(new THREE.ConeGeometry(3, 3, 7), mat(0x6c6a55, 1)); peak.position.set(20, 6.4, -34); jitter(peak.geometry, 0.4); scene.add(peak);
+  [[-30, -62, 16], [-5, -70, 20], [25, -66, 18], [45, -55, 14]].forEach(([x, z, r]) => {
+    const h = new THREE.Mesh(new THREE.SphereGeometry(r, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2), mat(0x7b8f8a, 1)); h.scale.y = 0.32; h.position.set(x, -0.5, z); jitter(h.geometry, 0.8); scene.add(h);
   });
+
+  // trees: broadleaf clumps and a few conifers; hedges behind the bench
+  [[4.8, -5.5, 1.1], [6.4, -2.6, 0.9], [-6.2, -6.4, 1.2], [-7.8, -2.4, 1.0], [8.5, -9.5, 1.3], [-11, -10, 1.1], [3.2, -9, 0.8], [-3.5, -11, 1.0]]
+    .forEach(([x, z, sc], i) => addTree(scene, x, z, sc, i));
+  [[-9.5, -6], [10.5, -5], [-13, -14]].forEach(([x, z]) => addConifer(scene, x, z));
+  [[1.6, -3.0], [2.7, -3.5], [3.8, -4.1], [-2.4, -4.4]].forEach(([x, z], i) => {
+    for (let k = 0; k < 3; k++) {
+      const r = 0.32 + ((i + k) % 3) * 0.07;
+      const b = shadowed(new THREE.Mesh(new THREE.IcosahedronGeometry(r, 2), mat(new THREE.Color().setHSL(0.3, 0.42, 0.24 + k * 0.03), 1)));
+      jitter(b.geometry, 0.05); b.position.set(x + (k - 1) * 0.32, r * 0.75, z + (k % 2) * 0.12); scene.add(b);
+    }
+  });
+
 }
 
 function tartanTexture() {
@@ -169,7 +204,7 @@ function saltireTexture() {
 function addCastle(scene) {
   const rockMat = mat(0x5f5a50, 1), stone = mat(0x9a9080, 0.95), dark = mat(0x7f7565, 0.95), roof = mat(0x464b55, 0.85), win = mat(0x2a2a30, 0.6);
   const crag = new THREE.Mesh(new THREE.DodecahedronGeometry(6, 2), rockMat);
-  crag.scale.set(2.0, 1.05, 1.1); crag.position.set(-5, -1.2, -26); jitter(crag.geometry, 0.9); scene.add(crag);
+  crag.scale.set(2.0, 1.05, 1.1); crag.position.set(-5, -1.2, -26); jitter(crag.geometry, 0.9); stoneColours(crag.geometry, 0x6a645a, 0.18); crag.material = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1 }); scene.add(crag);
   const g = new THREE.Group(); g.position.set(-5, 4.1, -26); scene.add(g);
   const box = (w, h, d, x, y, z, m = stone) => { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); b.position.set(x, y + h / 2, z); g.add(b); return b; };
   const prism = (w, h, d, x, y, z) => { const r = new THREE.Mesh(new THREE.CylinderGeometry(h, h, w, 3, 1), roof); r.rotation.z = Math.PI / 2; r.scale.set(1, 1, d / (1.5 * h)); r.position.set(x, y + h / 2, z); g.add(r); };
@@ -257,13 +292,79 @@ function addFloralClock(scene, x, z) {
   const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 0.06, 12), mat(0x1a1a1a, 0.6)); hub.position.y = 0.22; g.add(hub);
 }
 
+function lawnTexture() {
+  const c = document.createElement("canvas"); c.width = c.height = 256; const g = c.getContext("2d");
+  g.fillStyle = "#64a24a"; g.fillRect(0, 0, 256, 256);
+  for (let i = 0; i < 1600; i++) {
+    const x = Math.random() * 256, y = Math.random() * 256, r = 2 + Math.random() * 9, l = 30 + Math.random() * 16;
+    g.fillStyle = `hsla(${95 + Math.random() * 20}, 45%, ${l}%, 0.25)`; g.beginPath(); g.arc(x, y, r, 0, 6.3); g.fill();
+  }
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(36, 36); t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = 4; return t;
+}
+
+function stoneColours(geo, hex, spread) {
+  const base = new THREE.Color(hex), c = new THREE.Color(), n = geo.attributes.position.count, arr = new Float32Array(n * 3);
+  const hsl = {}; base.getHSL(hsl);
+  for (let i = 0; i < n; i += 3) {             // one colour per face (non-indexed geometry)
+    c.setHSL(hsl.h + (Math.random() - 0.5) * 0.03, hsl.s * (0.8 + Math.random() * 0.4), Math.min(1, hsl.l * (1 - spread + Math.random() * spread * 2)));
+    for (let k = 0; k < 3 && i + k < n; k++) { arr[(i + k) * 3] = c.r; arr[(i + k) * 3 + 1] = c.g; arr[(i + k) * 3 + 2] = c.b; }
+  }
+  geo.setAttribute("color", new THREE.BufferAttribute(arr, 3));
+}
+
+function ribbon(curve, half, y, material) {
+  const N = 220, pos = [], idx = [];
+  for (let i = 0; i <= N; i++) {
+    const u = i / N, c = curve.getPointAt(u), tg = curve.getTangentAt(u), nx = -tg.z, nz = tg.x;
+    pos.push(c.x + nx * half, y, c.z + nz * half, c.x - nx * half, y, c.z - nz * half);
+    if (i < N) { const k = i * 2; idx.push(k, k + 2, k + 1, k + 1, k + 2, k + 3); }
+  }
+  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
+  const mesh = new THREE.Mesh(g, material); mesh.receiveShadow = true; return mesh;
+}
+
+function addTree(scene, x, z, sc, seed) {
+  const g = new THREE.Group(); g.position.set(x, 0, z); g.scale.setScalar(sc); scene.add(g);
+  const bark = mat(0x5e4430, 1), hue = 0.27 + (seed % 3) * 0.025;
+  const trunk = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.18, 1.6, 8), bark)); trunk.position.y = 0.8; g.add(trunk);
+  for (const [rx, rz] of [[0.6, 0.2], [-0.5, -0.3]]) { const br = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.07, 0.8, 6), bark)); br.position.set(rx * 0.35, 1.5, rz * 0.35); br.rotation.set(rz, 0, -rx); g.add(br); }
+  const clumps = [[0, 2.2, 0, 0.85], [0.55, 1.9, 0.2, 0.6], [-0.5, 1.95, -0.15, 0.62], [0.1, 1.8, 0.5, 0.55], [-0.15, 2.6, -0.2, 0.55]];
+  clumps.forEach(([cx, cy, cz, r], k) => {
+    const leaf = mat(new THREE.Color().setHSL(hue + (k % 2) * 0.02, 0.45, 0.28 + (k % 3) * 0.04), 0.95);
+    const c = shadowed(new THREE.Mesh(new THREE.IcosahedronGeometry(r, 1), leaf)); c.position.set(cx, cy, cz); jitter(c.geometry, 0.1 * r); g.add(c);
+  });
+}
+
+function addConifer(scene, x, z) {
+  const g = new THREE.Group(); g.position.set(x, 0, z); scene.add(g);
+  const tr = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.14, 0.8, 6), mat(0x4e3826))); tr.position.y = 0.4; g.add(tr);
+  for (let k = 0; k < 4; k++) { const c = shadowed(new THREE.Mesh(new THREE.ConeGeometry(1.1 - k * 0.22, 1.3, 8), mat(0x24492c, 0.95))); c.position.y = 1.1 + k * 0.7; g.add(c); }
+}
+
+function addGulls(scene) {
+  const wingG = new THREE.BoxGeometry(0.5, 0.02, 0.14); wingG.translate(0.25, 0, 0);
+  const white = mat(0xf4f4f4, 0.8), grey = mat(0x9aa3ab, 0.8);
+  const birds = [0, 1, 2].map((k) => {
+    const b = new THREE.Group(); scene.add(b);
+    const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.06, 0.25, 4, 8), white); body.rotation.x = Math.PI / 2; b.add(body);
+    const wl = new THREE.Mesh(wingG, grey), wr = new THREE.Mesh(wingG, grey); wr.rotation.y = Math.PI; b.add(wl, wr);
+    return { b, wl, wr, r: 7 + k * 2.5, h: 7 + k * 1.3, w: 0.18 + k * 0.05, ph: k * 2.1 };
+  });
+  scene.userData.tick.push((tt) => birds.forEach((o) => {
+    const a = tt * o.w + o.ph; o.b.position.set(Math.cos(a) * o.r, o.h + Math.sin(tt * 0.7 + o.ph) * 0.4, -12 + Math.sin(a) * o.r);
+    o.b.rotation.y = -a; const f = Math.sin(tt * 6 + o.ph) * 0.5; o.wl.rotation.z = f; o.wr.rotation.z = -f;
+  }));
+}
+
 function addClouds(scene) {
-  const m = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 1, transparent: true, opacity: 0.9 });
+  const m = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 1, transparent: true, opacity: 0.9 }), clouds = [];
   [[-14, 15, -40], [6, 17, -45], [22, 14, -38], [-28, 13, -30]].forEach(([x, y, z], k) => {
     const g = new THREE.Group(); g.position.set(x, y, z);
     for (let i = 0; i < 5; i++) { const s = new THREE.Mesh(new THREE.SphereGeometry(1.6 + ((i + k) % 3) * 0.6, 14, 10), m); s.position.set(i * 1.6 - 3, ((i * 7) % 3) * 0.4, ((i * 5) % 3) * 0.5); s.scale.y = 0.6; g.add(s); }
-    scene.add(g);
+    scene.add(g); clouds.push(g);
   });
+  scene.userData.tick.push((tt, dt) => clouds.forEach((c) => { c.position.x += dt * 0.25; if (c.position.x > 45) c.position.x = -45; }));
 }
 
 function jitter(geo, amt) {
