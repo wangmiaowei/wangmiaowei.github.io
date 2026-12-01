@@ -147,6 +147,8 @@ latest_posts:
   .av4d canvas { display: block; width: 100% !important; height: 100% !important; touch-action: none; cursor: grab; }
   .av4d-ui { position: absolute; left: 6px; right: 6px; bottom: 6px; display: flex; align-items: center; gap: 6px; padding: 3px 6px;
     background: rgba(255,255,255,.75); backdrop-filter: blur(4px); border-radius: 6px; font-size: 11px; color: #222; }
+  .av4d-ui { opacity: 0; transform: translateY(4px); transition: opacity .25s, transform .25s; pointer-events: none; }
+  .av4d:hover .av4d-ui, .av4d:focus-within .av4d-ui, .av4d.show-ui .av4d-ui { opacity: 1; transform: none; pointer-events: auto; }
   .av4d-play { border: 0; background: none; cursor: pointer; font-size: 11px; width: 18px; padding: 0; color: #222; }
   .av4d-t { flex: 1; min-width: 0; height: 4px; accent-color: #2f7bff; }
   .av4d-lbl { font-variant-numeric: tabular-nums; width: 50px; text-align: right; }
@@ -164,6 +166,7 @@ latest_posts:
     try {
       const { mountAvatar } = await import("/assets/js/avatar4d.js");
       mountAvatar(box);
+      box.addEventListener("touchstart", () => { box.classList.add("show-ui"); clearTimeout(box._t); box._t = setTimeout(() => box.classList.remove("show-ui"), 3000); }, { passive: true });
     } catch (e) { box.remove(); fig.hidden = false; }
     window.dispatchEvent(new Event("resize"));
   }
