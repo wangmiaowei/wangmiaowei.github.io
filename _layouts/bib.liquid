@@ -93,7 +93,7 @@
           {%- if forloop.last and author_array_limit == author_array_size %}and {% endif -%}
         {% endif %}
         {%- if author_is_self -%}
-          <span class="self-author">{{- author_first_name }} {{ author_last_name -}}</span>
+          <span class="self-author">{{- author_first_name }} {{ author_last_html -}}</span>
         {%- else -%}
           {%- if coauthor_url -%}
             <a href="{{ coauthor_url }}">
