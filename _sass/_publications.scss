@@ -306,3 +306,12 @@
     line-height: 1.55;
   }
 }
+
+// Phones: the preview column stacks above the text, so give the frame its own height
+@media (max-width: 767.98px) {
+  .publications ol.bibliography li .abbr .preview-frame {
+    aspect-ratio: 16 / 10;
+    height: auto;
+    margin-bottom: 0.6rem;
+  }
+}

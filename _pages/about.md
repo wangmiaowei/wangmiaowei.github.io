@@ -2,7 +2,7 @@
 layout: about
 title: About
 permalink: /
-subtitle: PhD Candidate · 4D Vision &amp; Graphics · University of Edinburgh
+subtitle: PhD Candidate · Researcher · Engineer · Tutor
 # <a href='#'>Affiliations</a>. Address. Contacts. Motto. Etc.
 
 profile:
