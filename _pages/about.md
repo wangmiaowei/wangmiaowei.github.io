@@ -135,7 +135,9 @@ latest_posts:
         img.style.height = h + "px"; img.style.objectFit = "cover"; img.style.objectPosition = "center top";
       }
     };
-    window.addEventListener("load", fit);
+    const settle = () => { fit(); setTimeout(fit, 400); setTimeout(fit, 1500); };
+    window.addEventListener("load", settle);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(settle);
     window.addEventListener("resize", () => { clearTimeout(fit.t); fit.t = setTimeout(fit, 150); });
   })();
 </script>
