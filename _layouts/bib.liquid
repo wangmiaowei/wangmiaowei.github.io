@@ -239,6 +239,9 @@
       {% if entry.code %}
         <a class="pub-link" href="{{ entry.code }}"><i class="fab fa-github"></i> Code</a>
       {% endif %}
+      {% if entry.dataset %}
+        <a class="pub-link" href="{{ entry.dataset }}"><i class="fas fa-database"></i> Dataset</a>
+      {% endif %}
       {% if entry.poster %}
         {% if entry.poster contains '://' %}
           <a class="pub-link" href="{{ entry.poster }}">Poster</a>
