@@ -41,14 +41,16 @@ latest_posts:
   enabled: false
 ---
 
-<p>Miaowei is currently a PhD candidate at the <a href="https://informatics.ed.ac.uk/">School of Informatics</a>, <a href="https://www.ed.ac.uk/">University of Edinburgh</a>, starting in October 2023. His research focuses on controllable motion representation in computer vision and graphics.  His PhD journey is fortunately advised by <a href="https://avaxman.github.io/">Prof. Amir Vaxman</a> and <a href="https://homepages.inf.ed.ac.uk/omacaod/">Prof. Oisin Mac Aodha</a>.</p>
+<div style="border-left: 4px solid var(--global-theme-color); background: var(--global-card-bg-color); padding: 0.7rem 1rem; margin-bottom: 1.2rem; border-radius: 0 6px 6px 0;">
+🔍 <strong>I am on the job market!</strong> I am looking for <strong>full-time researcher positions</strong> in both <strong>industry and academia</strong>. Please feel free to <a href="mailto:m.wang-123@sms.ed.ac.uk">reach out</a>.
+</div>
 
-<p>Previously, he completed his graduate studies at the <a href="https://eecs.engin.umich.edu/">Department of Electrical Engineering and Computer Science</a>, <a href="https://umich.edu/">University of Michigan</a>, under the supervision of <a href="https://web.eecs.umich.edu/~jjcorso/">Prof. Jason Corso</a>. He also collaborated with <a href="https://www.egr.msu.edu/~dmorris/">Prof. Daniel Morris</a> at <a href="https://msu.edu/">Michigan State University</a> on research in 3D point clouds.</p>
+<p>Miaowei is a PhD candidate at the <a href="https://informatics.ed.ac.uk/">School of Informatics</a>, <a href="https://www.ed.ac.uk/">University of Edinburgh</a> (since October 2023), advised by <a href="https://avaxman.github.io/">Prof. Amir Vaxman</a> and <a href="https://homepages.inf.ed.ac.uk/omacaod/">Prof. Oisin Mac Aodha</a>. His research centers on <strong>4D representations</strong> for <strong>simulation, reconstruction, and generation</strong> of dynamic scenes and objects.</p>
 
-<p>Besides, he has strong industrial experience in computer vision, computer graphics, and machine learning, having worked at <a href="https://www.lightspeed-studios.com/">Tencent LightSpeed</a> (Algorithm Intern), <a href="https://www.sensetime.com/en">SenseTime</a> (AI Researcher), <a href="https://manycoretech.com/">ManyCore</a> (AI Researcher), <a href="https://www.kuaishou.com/en">Kuaishou</a> (Algorithm Intern), and <a href="https://www.chinatelecom-h.com/en/global/home.php">China Telecom</a> (Algorithm Intern), et al.</p>
+<p>Before Edinburgh, he completed his graduate studies at the <a href="https://eecs.engin.umich.edu/">Department of Electrical Engineering and Computer Science</a>, <a href="https://umich.edu/">University of Michigan</a>, under the supervision of <a href="https://web.eecs.umich.edu/~jjcorso/">Prof. Jason Corso</a>, and collaborated with <a href="https://www.egr.msu.edu/~dmorris/">Prof. Daniel Morris</a> at <a href="https://msu.edu/">Michigan State University</a> on 3D point cloud research.</p>
 
-<p>He's always open to collaborating—feel free to reach out!</p>
+<p>He also brings industrial experience in computer vision, graphics, and machine learning from <a href="https://www.lightspeed-studios.com/">Tencent LightSpeed</a>, <a href="https://www.sensetime.com/en">SenseTime</a>, <a href="https://manycoretech.com/">ManyCore</a>, <a href="https://www.kuaishou.com/en">Kuaishou</a>, and <a href="https://www.chinatelecom-h.com/en/global/home.php">China Telecom</a>.</p>
 
-<p style="margin-bottom: 0.8rem;">I work on <strong>4D representations</strong> for simulation, reconstruction, and generation.</p>
+<p>He is always happy to collaborate. Feel free to get in touch!</p>
 
 <small style="color: var(--global-text-color-light); font-style: italic;">Profile image photographed at <a href="https://www.nationalgalleries.org">National Galleries Scotland</a>, March 2025.</small>
