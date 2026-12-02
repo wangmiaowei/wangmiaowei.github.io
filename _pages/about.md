@@ -20,7 +20,7 @@ profile:
       <div class="mb-2">University of Edinburgh</div>
       <div style="display: flex; gap: 1rem; justify-content: center;">
         <a href="#" onclick="openCvModal(); return false;" class="profile-action-link" style="font-size: 0.95rem;">
-          <i class="fas fa-paper-plane"></i> Request CV
+          <i class="fas fa-paper-plane"></i> Request resume
         </a>
         <a href="https://www.linkedin.com/in/miaowei-michael-wang-10127620a/" target="_blank" class="profile-action-link" style="font-size: 0.95rem;">
           <i class="fab fa-linkedin"></i> LinkedIn
@@ -43,7 +43,7 @@ latest_posts:
 ---
 
 <div style="border-left: 4px solid var(--global-theme-color); background: var(--global-card-bg-color); padding: 0.7rem 1rem; margin-bottom: 1.2rem; border-radius: 0 6px 6px 0;">
-🔍 <strong>I am on the job market!</strong> I am looking for <strong>full-time researcher positions</strong> in both <strong>industry and academia</strong>. <a href="#" onclick="openCvModal(); return false;">Request my CV</a> and it will be sent to your inbox.
+🔍 <strong>I am on the job market!</strong> I am looking for <strong>full-time researcher positions</strong> in both <strong>industry and academia</strong>. <a href="#" onclick="openCvModal(); return false;">Request my resume</a> and it will be sent to your inbox.
 </div>
 
 <p>Miaowei is a PhD candidate at the <a href="https://informatics.ed.ac.uk/">School of Informatics</a>, <a href="https://www.ed.ac.uk/">University of Edinburgh</a> (since October 2023), advised by <a href="https://avaxman.github.io/">Prof. Amir Vaxman</a> and <a href="https://homepages.inf.ed.ac.uk/omacaod/">Prof. Oisin Mac Aodha</a>. His research centers on <strong>4D representations</strong> for <strong>simulation, reconstruction, and generation</strong> of dynamic scenes and objects.</p>
@@ -58,13 +58,13 @@ latest_posts:
 <div id="cv-modal" class="cv-modal" hidden>
   <div class="cv-dialog" role="dialog" aria-modal="true" aria-labelledby="cv-title">
     <button type="button" class="cv-close" aria-label="Close" onclick="closeCvModal()">&times;</button>
-    <h3 id="cv-title">Request my CV</h3>
-    <p class="cv-sub">Leave your organization and e-mail, and my CV will be sent to you from <b>wangmiaowei20@gmail.com</b>.</p>
+    <h3 id="cv-title">Request my resume</h3>
+    <p class="cv-sub">Leave your organization and e-mail, and my resume will be sent to you from <b>wangmiaowei20@gmail.com</b>.</p>
     <form id="cv-form" novalidate>
       <label>Organization<input name="org" required maxlength="120" placeholder="e.g. Example AI Lab"></label>
       <label>E-mail<input name="email" type="email" required maxlength="120" placeholder="you@example.com"></label>
       <input name="website" tabindex="-1" autocomplete="off" class="cv-hp" aria-hidden="true">
-      <button type="submit" class="cv-send">Send me the CV</button>
+      <button type="submit" class="cv-send">Send me the resume</button>
       <div class="cv-msg" aria-live="polite"></div>
     </form>
   </div>
@@ -104,11 +104,11 @@ latest_posts:
     const org = f.org.value.trim(), email = f.email.value.trim();
     if (!org) { msg.textContent = "Please enter your organization."; return; }
     if (!/^[^\s@<>,;]+@[^\s@<>,;]+\.[a-z]{2,}$/i.test(email)) { msg.textContent = "Please enter a valid e-mail address."; return; }
-    if (!CV_MAILER_URL) { msg.textContent = "The CV service is temporarily unavailable. Please contact wangmiaowei20@gmail.com."; return; }
+    if (!CV_MAILER_URL) { msg.textContent = "The resume service is temporarily unavailable. Please contact wangmiaowei20@gmail.com."; return; }
     btn.disabled = true; msg.textContent = "Sending...";
     try {
       await fetch(CV_MAILER_URL, { method: "POST", mode: "no-cors", body: new URLSearchParams({ org, email, website: f.website.value }) });
-      msg.textContent = "Thank you! My CV will arrive at " + email + " within a few minutes (please also check your spam folder).";
+      msg.textContent = "Thank you! My resume will arrive at " + email + " within a few minutes (please also check your spam folder).";
       f.reset();
     } catch (err) {
       msg.textContent = "Sorry, something went wrong. Please e-mail wangmiaowei20@gmail.com directly.";
