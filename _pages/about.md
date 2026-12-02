@@ -43,7 +43,7 @@ latest_posts:
 ---
 
 <div style="border-left: 4px solid var(--global-theme-color); background: var(--global-card-bg-color); padding: 0.7rem 1rem; margin-bottom: 1.2rem; border-radius: 0 6px 6px 0;">
-🔍 <strong>I am on the job market!</strong> I am looking for <strong>full-time researcher positions</strong> in both <strong>industry and academia</strong>. <a href="#" onclick="openCvModal(); return false;">Request my CV</a> and it will be sent to your inbox.
+🔍 <strong>I am on the job market!</strong> I am looking for <strong>full-time researcher positions</strong> in both <strong>industry and academia</strong>. <a href="#" onclick="openCvModal(); return false;">Request my resume</a> and it will be sent to your inbox.
 </div>
 
 <p>Miaowei is a PhD candidate at the <a href="https://informatics.ed.ac.uk/">School of Informatics</a>, <a href="https://www.ed.ac.uk/">University of Edinburgh</a> (since October 2023), advised by <a href="https://avaxman.github.io/">Prof. Amir Vaxman</a> and <a href="https://homepages.inf.ed.ac.uk/omacaod/">Prof. Oisin Mac Aodha</a>. His research centers on <strong>4D representations</strong> for <strong>simulation, reconstruction, and generation</strong> of dynamic scenes and objects.</p>
@@ -58,7 +58,7 @@ latest_posts:
 <div id="cv-modal" class="cv-modal" hidden>
   <div class="cv-dialog" role="dialog" aria-modal="true" aria-labelledby="cv-title">
     <button type="button" class="cv-close" aria-label="Close" onclick="closeCvModal()">&times;</button>
-    <h3 id="cv-title">Request my CV</h3>
+    <h3 id="cv-title">Request my resume</h3>
     <p class="cv-sub">Leave your organization and e-mail, and my CV will be sent to you from <b>wangmiaowei20@gmail.com</b>.</p>
     <form id="cv-form" novalidate>
       <label>Organization<input name="org" required maxlength="120" placeholder="e.g. Example AI Lab"></label>
