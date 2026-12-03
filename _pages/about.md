@@ -19,10 +19,10 @@ profile:
       <div class="mb-1"><a href="mailto:wangmiaowei20@gmail.com" style="color: inherit;">wangmiaowei20@gmail.com</a></div>
       <div class="mb-2">University of Edinburgh</div>
       <div style="display: flex; gap: 0.7rem; justify-content: center; flex-wrap: wrap; white-space: nowrap;">
-        <a href="#" onclick="openCvModal(); return false;" class="profile-action-link" style="font-size: 0.95rem;">
+        <a href="#" onclick="openCvModal(); return false;" class="profile-action-link" style="font-size: 0.95rem; white-space: nowrap;">
           <i class="fas fa-paper-plane"></i> Request resume
         </a>
-        <a href="https://www.linkedin.com/in/miaowei-michael-wang-10127620a/" target="_blank" class="profile-action-link" style="font-size: 0.95rem;">
+        <a href="https://www.linkedin.com/in/miaowei-michael-wang-10127620a/" target="_blank" class="profile-action-link" style="font-size: 0.95rem; white-space: nowrap;">
           <i class="fab fa-linkedin"></i> LinkedIn
         </a>
       </div>
