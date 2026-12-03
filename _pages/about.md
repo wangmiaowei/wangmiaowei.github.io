@@ -18,7 +18,7 @@ profile:
       <div class="mb-2">Pronouns: He/Him/His</div>
       <div class="mb-1"><a href="mailto:wangmiaowei20@gmail.com" style="color: inherit;">wangmiaowei20@gmail.com</a></div>
       <div class="mb-2">University of Edinburgh</div>
-      <div style="display: flex; gap: 1rem; justify-content: center;">
+      <div style="display: flex; gap: 0.7rem; justify-content: center; flex-wrap: wrap; white-space: nowrap;">
         <a href="#" onclick="openCvModal(); return false;" class="profile-action-link" style="font-size: 0.95rem;">
           <i class="fas fa-paper-plane"></i> Request resume
         </a>
@@ -42,7 +42,7 @@ latest_posts:
   enabled: false
 ---
 
-<div style="border-left: 4px solid var(--global-theme-color); background: var(--global-card-bg-color); padding: 0.7rem 1rem; margin-bottom: 1.2rem; border-radius: 0 6px 6px 0;">
+<div style="border-left: 4px solid var(--global-theme-color); background: var(--global-card-bg-color); padding: 0.6rem 1rem; margin: 0 0 0.9rem; border-radius: 0 6px 6px 0; font-size: 0.95rem;">
 🔍 <strong>I am on the job market!</strong> I am looking for <strong>full-time researcher positions</strong> in both <strong>industry and academia</strong>. <a href="#" onclick="openCvModal(); return false;">Request my resume</a> and it will be sent to your inbox.
 </div>
 
