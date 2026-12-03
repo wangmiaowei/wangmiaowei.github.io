@@ -43,7 +43,7 @@ latest_posts:
 ---
 
 <div style="border-left: 4px solid var(--global-theme-color); background: var(--global-card-bg-color); padding: 0.6rem 1rem; margin: 0 0 0.9rem; border-radius: 0 6px 6px 0; font-size: 0.95rem;">
-🔍 <strong>I am on the job market!</strong> I am looking for <strong>full-time researcher positions</strong> in both <strong>industry and academia</strong>. <a href="#" onclick="openCvModal(); return false;">Request my resume</a> and it will be sent to your inbox.
+🔍 <strong>I am on the job market!</strong> Seeking <strong>full-time researcher positions</strong> in industry and academia &mdash; <a href="#" onclick="openCvModal(); return false;">request my resume</a>.
 </div>
 
 <p>Miaowei is a PhD candidate at the <a href="https://informatics.ed.ac.uk/">School of Informatics</a>, <a href="https://www.ed.ac.uk/">University of Edinburgh</a> (since October 2023), advised by <a href="https://avaxman.github.io/">Prof. Amir Vaxman</a> and <a href="https://homepages.inf.ed.ac.uk/omacaod/">Prof. Oisin Mac Aodha</a>. His research centers on <strong>4D representations</strong> for <strong>simulation, reconstruction, and generation</strong> of dynamic scenes and objects.</p>
